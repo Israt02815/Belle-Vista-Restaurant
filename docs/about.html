@@ -3,18 +3,1538 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Bella Vista Luxury Restaurant</title>
+    <title>About | Bella Vista Restaurant</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="description"
+        content="Discover the story, philosophy and culinary team behind Bella Vista Restaurant.">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+:root {
+    --gold: #c9a45c;
+    --gold-light: #e7cf96;
+    --cream: #f4efe5;
+    --black: #0c0b09;
+    --dark: #12110f;
+    --dark-soft: #181714;
+    --white: #f5f2eb;
+    --muted: #918b81;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Playfair Display", serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.luxury-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    padding: 20px 0;
+
+    background: rgba(10, 9, 8, 0.70);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.55rem;
+
+    letter-spacing: 1px;
+}
+
+.navbar-brand i {
+    color: var(--gold);
+
+    margin-right: 8px;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.72) !important;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.8px;
+
+    font-size: 0.72rem;
+
+    margin-left: 28px;
+
+    position: relative;
+
+    transition: 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffffff !important;
+}
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold);
+
+    transition: 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   HAMBURGER
+========================================================= */
+
+.navbar-toggler {
+    position: relative;
+
+    width: 62px;
+    height: 58px;
+
+    padding: 0 !important;
+
+    border: 1px solid rgba(255,255,255,0.55) !important;
+
+    border-radius: 8px;
+
+    background: transparent !important;
+
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.menu-lines {
+    width: 30px;
+    height: 24px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    align-items: stretch;
+}
+
+.menu-line {
+    display: block;
+
+    width: 100%;
+    height: 3px;
+
+    background: #ffffff !important;
+
+    border-radius: 3px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.about-hero {
+    min-height: 78vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    overflow: hidden;
+}
+
+.about-hero-image {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    animation: heroZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.07);
+    }
+}
+
+.about-hero::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7,6,5,0.88),
+            rgba(7,6,5,0.52),
+            rgba(7,6,5,0.28)
+        );
+
+    z-index: 1;
+}
+
+.about-hero::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 45%,
+            rgba(7,6,5,0.95)
+        );
+
+    z-index: 2;
+}
+
+.about-hero-content {
+    position: relative;
+
+    z-index: 3;
+
+    padding-bottom: 90px;
+}
+
+.about-eyebrow {
+    color: var(--gold-light);
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    font-size: 0.68rem;
+
+    margin-bottom: 22px;
+}
+
+.about-hero h1 {
+    font-size: clamp(4rem, 9vw, 8rem);
+
+    font-weight: 500;
+
+    line-height: 0.9;
+
+    margin: 0 0 25px;
+}
+
+.about-hero h1 span {
+    color: var(--gold-light);
+}
+
+.about-hero p {
+    color: rgba(255,255,255,0.72);
+
+    max-width: 520px;
+
+    line-height: 1.8;
+
+    font-size: 0.96rem;
+}
+
+.hero-line {
+    width: 80px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.about-intro {
+    background: var(--cream);
+
+    color: #171512;
+
+    padding: 110px 0;
+}
+
+.about-intro-label {
+    color: #9c783e;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: 0.68rem;
+}
+
+.about-intro h2 {
+    font-size: clamp(2.8rem, 5vw, 5rem);
+
+    line-height: 1.02;
+
+    margin: 18px 0 25px;
+}
+
+.about-intro p {
+    color: #706a61;
+
+    line-height: 1.9;
+
+    max-width: 620px;
+}
+
+.intro-highlight {
+    border-left: 1px solid #c9a45c;
+
+    padding-left: 25px;
+
+    margin-top: 30px;
+
+    color: #4e4941;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.15rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   STORY
+========================================================= */
+
+.story-section {
+    background: var(--dark);
+
+    padding: 110px 0;
+}
+
+.story-image {
+    height: 620px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.8s ease;
+}
+
+.story-section:hover .story-image img {
+    transform: scale(1.035);
+}
+
+.story-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 18px;
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    pointer-events: none;
+}
+
+.story-number {
+    position: absolute;
+
+    bottom: 30px;
+    left: 30px;
+
+    z-index: 2;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 5rem;
+
+    color: rgba(255,255,255,0.15);
+}
+
+.story-content {
+    padding-left: 70px;
+}
+
+.story-label {
+    color: var(--gold-light);
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: 0.68rem;
+}
+
+.story-content h2 {
+    font-size: clamp(2.8rem, 5vw, 4.7rem);
+
+    line-height: 1.05;
+
+    margin: 18px 0 25px;
+}
+
+.story-content p {
+    color: var(--muted);
+
+    line-height: 1.9;
+
+    max-width: 510px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   VALUES
+========================================================= */
+
+.values-section {
+    background: #151411;
+
+    padding: 105px 0;
+}
+
+.section-heading {
+    text-align: center;
+
+    margin-bottom: 65px;
+}
+
+.section-heading small {
+    color: var(--gold-light);
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: 0.68rem;
+}
+
+.section-heading h2 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+
+    max-width: 560px;
+
+    margin: auto;
+
+    line-height: 1.8;
+}
+
+.value-card {
+    height: 100%;
+
+    padding: 40px 32px;
+
+    background: #0f0e0c;
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    transition: 0.35s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(201,164,92,0.5);
+}
+
+.value-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(201,164,92,0.45);
+
+    color: var(--gold);
+
+    margin-bottom: 28px;
+}
+
+.value-card h3 {
+    font-size: 1.55rem;
+
+    margin-bottom: 15px;
+}
+
+.value-card p {
+    color: #777169;
+
+    font-size: 0.86rem;
+
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   CHEF
+========================================================= */
+
+.chef-section {
+    background: var(--cream);
+
+    color: #171512;
+
+    padding: 110px 0;
+}
+
+.chef-image {
+    height: 650px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.chef-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.7s ease;
+}
+
+.chef-section:hover .chef-image img {
+    transform: scale(1.035);
+}
+
+.chef-caption {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 45px 30px 25px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,0.8)
+        );
+}
+
+.chef-caption small {
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    color: var(--gold-light);
+
+    font-size: 0.62rem;
+}
+
+.chef-caption h3 {
+    font-size: 2rem;
+
+    margin: 7px 0 0;
+}
+
+.chef-content {
+    padding-left: 65px;
+}
+
+.chef-content small {
+    color: #9c783e;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: 0.68rem;
+}
+
+.chef-content h2 {
+    font-size: clamp(2.8rem, 5vw, 4.6rem);
+
+    line-height: 1.05;
+
+    margin: 18px 0 25px;
+}
+
+.chef-content p {
+    color: #706a61;
+
+    line-height: 1.9;
+
+    max-width: 510px;
+}
+
+.chef-quote {
+    margin-top: 30px;
+
+    padding-left: 25px;
+
+    border-left: 1px solid #c9a45c;
+
+    font-family: "Playfair Display", serif;
+
+    color: #4e4941;
+
+    font-size: 1.12rem;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats-section {
+    background: var(--black);
+
+    padding: 80px 0;
+
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.stat {
+    text-align: center;
+
+    padding: 20px;
+
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat-number {
+    font-family: "Playfair Display", serif;
+
+    color: var(--gold-light);
+
+    font-size: clamp(2.5rem, 4vw, 4rem);
+
+    line-height: 1;
+
+    margin-bottom: 12px;
+}
+
+.stat-label {
+    color: #777169;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-size: 0.62rem;
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+.reviews-section {
+    background: #151411;
+
+    padding: 110px 0;
+}
+
+.review-card {
+    height: 100%;
+
+    padding: 40px 35px;
+
+    background: #0e0d0b;
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    transition: 0.35s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(201,164,92,0.4);
+}
+
+.review-stars {
+    color: var(--gold);
+
+    letter-spacing: 3px;
+
+    font-size: 0.8rem;
+
+    margin-bottom: 25px;
+}
+
+.review-card p {
+    color: #aaa49b;
+
+    line-height: 1.9;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.08rem;
+
+    margin-bottom: 28px;
+}
+
+.reviewer {
+    color: var(--gold-light);
+
+    font-size: 0.72rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.about-cta {
+    position: relative;
+
+    padding: 125px 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(7,6,5,0.78),
+            rgba(7,6,5,0.9)
+        ),
+        url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=1800")
+        center/cover no-repeat;
+}
+
+.about-cta small {
+    color: var(--gold-light);
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    font-size: 0.68rem;
+}
+
+.about-cta h2 {
+    max-width: 850px;
+
+    margin: 20px auto;
+
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+
+    line-height: 1;
+}
+
+.about-cta p {
+    color: #aaa49b;
+
+    max-width: 560px;
+
+    margin: 0 auto 30px;
+
+    line-height: 1.8;
+}
+
+.btn-gold {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px 28px;
+
+    background: var(--gold);
+
+    border: 1px solid var(--gold);
+
+    color: #17130c;
+
+    font-size: 0.78rem;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+
+    border-color: var(--gold-light);
+
+    color: #111;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: #090908;
+
+    padding: 70px 0 25px;
+}
+
+.footer-brand {
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.8rem;
+
+    margin-bottom: 18px;
+
+    color: #ffffff;
+}
+
+.footer-brand i {
+    color: var(--gold);
+
+    margin-right: 8px;
+}
+
+.footer-description {
+    color: #706c65;
+
+    line-height: 1.8;
+
+    max-width: 350px;
+}
+
+.footer-title {
+    color: var(--gold);
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-size: 0.68rem;
+
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 11px;
+
+    color: #6e6961;
+
+    font-size: 0.82rem;
+}
+
+.footer-links a {
+    color: #6e6961;
+
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+
+    padding-left: 4px;
+}
+
+.social-icons {
+    display: flex;
+
+    gap: 9px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    color: #999;
+
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: var(--gold);
+
+    border-color: var(--gold);
+
+    color: #111;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    margin-top: 55px;
+
+    padding-top: 22px;
+
+    color: #55514b;
+
+    font-size: 0.72rem;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .luxury-nav {
+        background: rgba(10,9,8,0.96);
+    }
+
+    .nav-link {
+        margin-left: 0;
+
+        padding: 12px 0 !important;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .story-content {
+        padding-left: 0;
+
+        padding-top: 45px;
+    }
+
+    .chef-content {
+        padding-left: 0;
+
+        padding-top: 45px;
+    }
+
+    .stat {
+        border-right: none;
+
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+
+        padding: 25px 10px;
+    }
+
+    .stat:last-child {
+        border-bottom: none;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 575px) {
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+    .luxury-nav {
+        padding: 14px 0;
+
+        background: rgba(10,9,8,0.96);
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+
+        color: #ffffff !important;
+    }
+
+    .navbar-brand i {
+        color: var(--gold) !important;
+    }
+
+    .navbar-toggler {
+        width: 50px;
+        height: 46px;
+
+        padding: 0 !important;
+
+        border: 1px solid rgba(255,255,255,0.55) !important;
+
+        border-radius: 7px;
+
+        display: flex !important;
+
+        align-items: center;
+
+        justify-content: center;
+    }
+
+    .menu-lines {
+        width: 24px;
+        height: 20px;
+    }
+
+    .menu-line {
+        width: 24px;
+        height: 2px;
+
+        background: #ffffff !important;
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .about-hero {
+        min-height: 680px;
+    }
+
+    .about-hero-content {
+        padding-bottom: 70px;
+    }
+
+    .about-hero h1 {
+        font-size: 3.7rem;
+    }
+
+    .about-hero p {
+        font-size: 0.86rem;
+    }
+
+
+    /* =====================================================
+       INTRO
+    ===================================================== */
+
+    .about-intro {
+        padding: 75px 0;
+    }
+
+    .about-intro h2 {
+        font-size: 2.8rem;
+    }
+
+
+    /* =====================================================
+       STORY
+    ===================================================== */
+
+    .story-section {
+        padding: 75px 0;
+    }
+
+    .story-image {
+        height: 400px;
+    }
+
+    .story-content {
+        padding-left: 0;
+
+        padding-top: 45px;
+    }
+
+    .story-content h2 {
+        font-size: 2.8rem;
+    }
+
+
+    /* =====================================================
+       VALUES
+    ===================================================== */
+
+    .values-section {
+        padding: 75px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 2.8rem;
+    }
+
+    .value-card {
+        padding: 30px 25px;
+    }
+
+
+    /* =====================================================
+       CHEF
+    ===================================================== */
+
+    .chef-section {
+        padding: 75px 0;
+    }
+
+    .chef-image {
+        height: 450px;
+    }
+
+    .chef-content {
+        padding-left: 0;
+
+        padding-top: 45px;
+    }
+
+    .chef-content h2 {
+        font-size: 2.8rem;
+    }
+
+
+    /* =====================================================
+       REVIEWS
+    ===================================================== */
+
+    .reviews-section {
+        padding: 75px 0;
+    }
+
+    .review-card {
+        padding: 30px 25px;
+    }
+
+
+    /* =====================================================
+       CTA
+    ===================================================== */
+
+    .about-cta {
+        padding: 90px 20px;
+    }
+
+
+    /* =====================================================
+       FOOTER
+       CENTERED MOBILE LAYOUT
+    ===================================================== */
+
+    footer {
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 60px 0 25px !important;
+
+        text-align: center !important;
+
+        overflow: hidden !important;
+
+        background: #090908 !important;
+    }
+
+
+    /* Remove Bootstrap container spacing */
+
+    footer > .container {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+    }
+
+
+    /* Footer row */
+
+    footer .row {
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        text-align: center !important;
+
+        --bs-gutter-x: 0 !important;
+
+        --bs-gutter-y: 0 !important;
+    }
+
+
+    /* =====================================================
+       BRAND COLUMN
+    ===================================================== */
+
+    footer .footer-brand-column {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        flex: 0 0 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        text-align: center !important;
+    }
+
+
+    /* =====================================================
+       BELLA VISTA — CENTER
+    ===================================================== */
+
+    footer .footer-brand {
+        width: 100% !important;
+
+        margin: 0 auto 20px auto !important;
+
+        padding: 0 !important;
+
+        display: flex !important;
+
+        flex-direction: row !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        text-align: center !important;
+
+        color: #ffffff !important;
+
+        font-family: "Playfair Display", serif !important;
+
+        font-size: 1.9rem !important;
+
+        line-height: 1.2 !important;
+    }
+
+    footer .footer-brand i {
+        color: var(--gold) !important;
+
+        margin-right: 8px !important;
+    }
+
+
+    /* =====================================================
+       DESCRIPTION — CENTER
+    ===================================================== */
+
+    footer .footer-description {
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        margin: 0 auto !important;
+
+        padding: 0 !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        text-align: center !important;
+
+        color: #ffffff !important;
+
+        font-family: "DM Sans", sans-serif !important;
+
+        font-size: 0.88rem !important;
+
+        line-height: 1.85 !important;
+    }
+
+
+    footer .footer-description span {
+        display: block !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        text-align: center !important;
+
+        color: #ffffff !important;
+
+        white-space: nowrap !important;
+    }
+
+
+    /* =====================================================
+       SOCIAL ICONS — CENTER
+    ===================================================== */
+
+    footer .social-icons {
+        width: 100% !important;
+
+        margin: 30px auto 0 auto !important;
+
+        padding: 0 !important;
+
+        display: flex !important;
+
+        flex-direction: row !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        gap: 18px !important;
+
+        text-align: center !important;
+    }
+
+    footer .social-icons a {
+        width: 50px !important;
+
+        height: 50px !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        border: 1px solid rgba(255,255,255,0.18) !important;
+
+        color: var(--gold) !important;
+
+        background: transparent !important;
+
+        font-size: 1.05rem !important;
+    }
+
+
+    /* =====================================================
+       HIDE OTHER FOOTER COLUMNS
+    ===================================================== */
+
+    footer .row > .col-6,
+    footer .row > .col-lg-3:not(.footer-brand-column) {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       COPYRIGHT
+    ===================================================== */
+
+    footer .footer-bottom {
+        width: 100% !important;
+
+        margin: 35px 0 0 0 !important;
+
+        padding: 20px 10px 0 !important;
+
+        text-align: center !important;
+
+        display: block !important;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    footer .footer-brand {
+        font-size: 1.65rem !important;
+    }
+
+    footer .footer-description {
+        font-size: 0.78rem !important;
+
+        padding-left: 5px !important;
+
+        padding-right: 5px !important;
+    }
+
+    footer .footer-description span {
+        white-space: normal !important;
+    }
+
+    .navbar-toggler {
+        width: 46px;
+
+        height: 43px;
+    }
+
+    .menu-lines {
+        width: 23px;
+
+        height: 19px;
+    }
+
+    .menu-line {
+        width: 23px;
+
+        height: 2px;
+
+        background: #ffffff !important;
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -22,265 +1542,830 @@
 <body>
 
 
-<!-- NAVBAR -->
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
 
-<nav class="navbar navbar-expand-lg fixed-top luxury-nav">
+<nav class="navbar navbar-expand-lg navbar-dark luxury-nav">
 
-<div class="container">
+    <div class="container">
 
-<a class="navbar-brand" href="index.html">
-<i class="fa-solid fa-utensils"></i> Bella Vista
-</a>
+        <a class="navbar-brand" href="index.html">
 
+            <i class="fa-solid fa-utensils"></i>
 
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            Bella Vista
 
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
+        </a>
 
 
-<div class="collapse navbar-collapse" id="menu">
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
 
-<ul class="navbar-nav ms-auto">
+            <span class="menu-lines" aria-hidden="true">
 
+                <span class="menu-line"></span>
 
-<li class="nav-item">
-<a class="nav-link active" href="index.html">Home</a>
-</li>
+                <span class="menu-line"></span>
 
+                <span class="menu-line"></span>
 
-<li class="nav-item">
-<a class="nav-link" href="about.html">About</a>
-</li>
+            </span>
 
-
-<li class="nav-item">
-<a class="nav-link" href="menu.html">Menu</a>
-</li>
-
-
-<li class="nav-item">
-<a class="nav-link" href="gallery.html">Gallery</a>
-</li>
+        </button>
 
 
-<li class="nav-item">
-<a class="nav-link" href="reservation.html">Reservation</a>
-</li>
+        <div class="collapse navbar-collapse" id="navbarNav">
 
+            <ul class="navbar-nav ms-auto">
 
-<li class="nav-item">
-<a class="nav-link" href="contact.html">Contact</a>
-</li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
 
+                <li class="nav-item">
+                    <a class="nav-link active" href="about.html">
+                        About
+                    </a>
+                </li>
 
-</ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="menu.html">
+                        Menu
+                    </a>
+                </li>
 
-</div>
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">
+                        Gallery
+                    </a>
+                </li>
 
-</div>
+                <li class="nav-item">
+                    <a class="nav-link" href="reservation.html">
+                        Reservation
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
 
 </nav>
 
 
-<!-- HERO -->
+<!-- =====================================================
+     HERO
+====================================================== -->
 
-<section class="hero">
+<header class="about-hero">
 
-<div class="overlay">
+    <img
+        class="about-hero-image"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=2000"
+        alt="Elegant Bella Vista restaurant interior">
 
-<div class="container text-center">
+    <div class="container">
 
-<h1>About Bella Vista</h1>
+        <div class="about-hero-content">
 
-<p>
-Creating unforgettable dining experiences since 2016.
-</p>
+            <div class="about-eyebrow">
+                The Bella Vista Story
+            </div>
 
-</div>
+            <h1>
+                About <span>Us</span>
+            </h1>
 
-</div>
+            <p>
+                Where timeless hospitality meets modern culinary artistry.
+            </p>
 
-</section>
+            <div class="hero-line"></div>
 
-    <!-- OUR STORY -->
+        </div>
 
-<section class="container py-5">
+    </div>
 
-<div class="row align-items-center">
+</header>
 
-<div class="col-lg-6">
 
-<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
-class="img-fluid rounded shadow"
-alt="Restaurant Interior">
+<!-- =====================================================
+     INTRODUCTION
+====================================================== -->
 
-</div>
+<section class="about-intro">
 
-<div class="col-lg-6">
+    <div class="container">
 
-<h2>Our Story</h2>
+        <div class="row align-items-center">
 
-<p>
-Bella Vista Restaurant combines timeless recipes with modern culinary excellence. Every dish is prepared using fresh ingredients and served with exceptional hospitality.
-</p>
+            <div class="col-lg-9">
 
-<p>
-Whether you're celebrating a special occasion or enjoying dinner with family and friends, we strive to make every visit memorable.
-</p>
+                <div class="about-intro-label">
+                    Since 2016
+                </div>
 
-</div>
+                <h2>
+                    More than a restaurant.<br>
+                    A place to remember.
+                </h2>
 
-</div>
+                <p>
+                    Bella Vista was created around one simple idea:
+                    that dining should feel like an experience rather
+                    than simply a meal.
+                </p>
 
-</section>
+                <p>
+                    From the first ingredient selected in our kitchen
+                    to the final moment of an evening at the table,
+                    everything is designed with intention.
+                </p>
 
-    <!-- OUR CHEF -->
+                <div class="intro-highlight">
 
-<section class="bg-light py-5">
+                    "We believe the finest dining experiences are
+                    created when exceptional food meets genuine
+                    hospitality."
 
-<div class="container">
+                </div>
 
-<div class="row align-items-center">
+            </div>
 
-<div class="col-lg-5">
+        </div>
 
-<img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=900"
-class="img-fluid rounded shadow"
-alt="Chef">
-
-</div>
-
-<div class="col-lg-7">
-
-<h2>Meet Our Executive Chef</h2>
-
-<p>
-Our Executive Chef brings over 15 years of culinary experience, creating elegant dishes using the finest ingredients and innovative techniques.
-</p>
-
-<p>
-Every plate reflects our passion for quality, creativity, and unforgettable dining experiences.
-</p>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </section>
 
-    <!-- RESTAURANT STATS -->
 
-<section class="bg-dark text-white py-5">
+<!-- =====================================================
+     OUR STORY
+====================================================== -->
 
-<div class="container">
+<section class="story-section">
 
-<div class="row text-center">
+    <div class="container">
 
-<div class="col-md-3">
-<h2 class="text-warning">10+</h2>
-<p>Years Experience</p>
-</div>
+        <div class="row align-items-center g-5">
 
-<div class="col-md-3">
-<h2 class="text-warning">25K+</h2>
-<p>Happy Customers</p>
-</div>
+            <div class="col-lg-6">
 
-<div class="col-md-3">
-<h2 class="text-warning">50+</h2>
-<p>Signature Dishes</p>
-</div>
+                <div class="story-image">
 
-<div class="col-md-3">
-<h2 class="text-warning">4.9★</h2>
-<p>Customer Rating</p>
-</div>
+                    <img
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200"
+                        alt="Bella Vista restaurant dining room"
+                        loading="lazy">
 
-</div>
+                    <div class="story-number">
+                        01
+                    </div>
 
-</div>
+                </div>
 
-</section>
-<!-- CUSTOMER REVIEWS -->
+            </div>
 
-<section class="container py-5">
 
-<h2 class="text-center mb-5">
-Customer Reviews
-</h2>
+            <div class="col-lg-6">
 
-<div class="row g-4">
+                <div class="story-content">
 
-<div class="col-md-4">
+                    <div class="story-label">
+                        Our Beginning
+                    </div>
 
-<div class="card p-4 text-center">
+                    <h2>
+                        Born from a love of beautiful food.
+                    </h2>
 
-<h4 class="text-warning">★★★★★</h4>
+                    <p>
+                        Bella Vista began with a passion for bringing
+                        people together around a table.
+                    </p>
 
-<p>
-"The food was outstanding and the service was exceptional. We had a wonderful evening."
-</p>
+                    <p>
+                        What started as a small vision in 2016 has
+                        grown into a dining destination built around
+                        fresh ingredients, thoughtful cooking and
+                        warm hospitality.
+                    </p>
 
-<strong>- Sarah M.</strong>
+                    <p>
+                        Our kitchen combines classic culinary
+                        traditions with contemporary techniques,
+                        creating dishes that feel familiar yet
+                        distinctly our own.
+                    </p>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-<div class="col-md-4">
+        </div>
 
-<div class="card p-4 text-center">
-
-<h4 class="text-warning">★★★★★</h4>
-
-<p>
-"A beautiful atmosphere, delicious meals, and friendly staff. Highly recommended!"
-</p>
-
-<strong>- James T.</strong>
-
-</div>
-
-</div>
-
-<div class="col-md-4">
-
-<div class="card p-4 text-center">
-
-<h4 class="text-warning">★★★★★</h4>
-
-<p>
-"Every dish was perfectly prepared. Bella Vista is now our favourite restaurant."
-</p>
-
-<strong>- Emily R.</strong>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </section>
 
-<button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
 
-<span class="carousel-control-prev-icon"></span>
+<!-- =====================================================
+     VALUES
+====================================================== -->
 
-</button>
+<section class="values-section">
 
-<button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+    <div class="container">
 
-<span class="carousel-control-next-icon"></span>
+        <div class="section-heading">
 
-</button>
+            <small>
+                What Guides Us
+            </small>
 
-</div>
+            <h2>
+                Our Philosophy
+            </h2>
+
+            <p>
+                Three principles shape everything we do,
+                from the kitchen to your table.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+
+                    <h3>
+                        Freshness
+                    </h3>
+
+                    <p>
+                        We believe exceptional food begins
+                        with exceptional ingredients. Our kitchen
+                        focuses on freshness, quality and seasonal
+                        produce.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+
+                    <h3>
+                        Craft
+                    </h3>
+
+                    <p>
+                        Every dish is carefully prepared by our
+                        culinary team, combining time-honoured
+                        techniques with modern creativity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <h3>
+                        Hospitality
+                    </h3>
+
+                    <p>
+                        Great dining is about more than food.
+                        We want every guest to feel welcomed,
+                        valued and completely at home.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CHEF
+====================================================== -->
+
+<section class="chef-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="chef-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1200"
+                        alt="Bella Vista Executive Chef"
+                        loading="lazy">
+
+                    <div class="chef-caption">
+
+                        <small>
+                            Executive Chef
+                        </small>
+
+                        <h3>
+                            Marco Bellini
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="chef-content">
+
+                    <small>
+                        Meet The Chef
+                    </small>
+
+                    <h2>
+                        Passion on<br>
+                        every plate.
+                    </h2>
+
+                    <p>
+                        With more than 15 years of culinary
+                        experience, our Executive Chef brings
+                        together classical technique, seasonal
+                        ingredients and contemporary presentation.
+                    </p>
+
+                    <p>
+                        His philosophy is simple: never compromise
+                        on ingredients, never stop learning and
+                        always cook with purpose.
+                    </p>
+
+                    <div class="chef-quote">
+                        "The best dish is not the most complicated.
+                        It is the one that makes you want another bite."
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATS
+====================================================== -->
+
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="row g-0">
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat">
+
+                    <div class="stat-number">
+                        10+
+                    </div>
+
+                    <div class="stat-label">
+                        Years of Experience
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat">
+
+                    <div class="stat-number">
+                        25K+
+                    </div>
+
+                    <div class="stat-label">
+                        Happy Guests
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat">
+
+                    <div class="stat-number">
+                        50+
+                    </div>
+
+                    <div class="stat-label">
+                        Signature Dishes
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat">
+
+                    <div class="stat-number">
+                        4.9
+                    </div>
+
+                    <div class="stat-label">
+                        Guest Rating
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REVIEWS
+====================================================== -->
+
+<section class="reviews-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <small>
+                From Our Guests
+            </small>
+
+            <h2>
+                Words From The Table
+            </h2>
+
+            <p>
+                The moments our guests choose to share
+                mean everything to us.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="review-card">
+
+                    <div class="review-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        "The food was outstanding and the service
+                        was exceptional. We had a wonderful evening
+                        from beginning to end."
+                    </p>
+
+                    <div class="reviewer">
+                        — Sarah M.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <div class="review-card">
+
+                    <div class="review-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        "A beautiful atmosphere, delicious meals
+                        and incredibly friendly staff. Bella Vista
+                        feels genuinely special."
+                    </p>
+
+                    <div class="reviewer">
+                        — James T.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <div class="review-card">
+
+                    <div class="review-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        "Every dish was beautifully prepared.
+                        Bella Vista has quickly become our
+                        favourite place for dinner."
+                    </p>
+
+                    <div class="reviewer">
+                        — Emily R.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+====================================================== -->
+
+<section class="about-cta">
+
+    <div class="container">
+
+        <small>
+            Come Experience Bella Vista
+        </small>
+
+        <h2>
+            Your table is waiting.
+        </h2>
+
+        <p>
+            Whether it is an intimate dinner, a celebration
+            or simply a night out, we would love to welcome you.
+        </p>
+
+        <a
+            href="reservation.html"
+            class="btn-gold">
+
+            Reserve Your Table
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row g-5">
+
+
+            <!-- BRAND -->
+
+            <div class="col-lg-5 footer-brand-column">
+
+                <div class="footer-brand">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    Bella Vista
+
+                </div>
+
+
+                <p class="footer-description">
+
+                    <span>
+                        A refined dining destination where
+                    </span>
+
+                    <span>
+                        exceptional cuisine, elegant surroundings
+                    </span>
+
+                    <span>
+                        and genuine hospitality come together.
+                    </span>
+
+                </p>
+
+
+                <div class="social-icons">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPLORE -->
+
+            <div class="col-6 col-lg-2">
+
+                <div class="footer-title">
+                    Explore
+                </div>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="menu.html">
+                            Menu
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- VISIT -->
+
+            <div class="col-6 col-lg-2">
+
+                <div class="footer-title">
+                    Visit
+                </div>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="reservation.html">
+                            Reservation
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- HOURS -->
+
+            <div class="col-lg-3">
+
+                <div class="footer-title">
+                    Opening Hours
+                </div>
+
+                <ul class="footer-links">
+
+                    <li>
+                        Mon – Thu · 5 PM – 11 PM
+                    </li>
+
+                    <li>
+                        Fri – Sat · 5 PM – 12 AM
+                    </li>
+
+                    <li>
+                        Sunday · 4 PM – 10 PM
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 Bella Vista Restaurant.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     BOOTSTRAP JS
+====================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
 
 </body>
 
